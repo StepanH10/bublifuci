@@ -13,6 +13,7 @@ const listEl = document.querySelector('#places-list');
 const statusEl = document.querySelector('#places-status');
 const form = document.querySelector('#place-form');
 const messageEl = document.querySelector('#form-message');
+const placesHeading = document.querySelector('#places-heading');
 
 // Pomocník pro vytvoření elementu s třídou a textem (textContent = bezpečné proti XSS).
 function el(tag, className, text) {
@@ -39,7 +40,7 @@ function renderPlace(place) {
     el('p', 'place-card__meta', place.description || typeLabel),
   );
 
-  const del = el('button', 'button button--ghost button--sm', 'Smazat');
+  const del = el('button', 'button button--ghost button--sm place-card__action', 'Smazat');
   del.type = 'button';
   del.setAttribute('aria-label', `Smazat ${place.name}`);
   del.addEventListener('click', () => removePlace(place));
@@ -69,7 +70,10 @@ async function removePlace(place) {
   if (!confirm(`Opravdu smazat „${place.name}“?`)) return;
   try {
     await api.deletePlace(place.id);
+    showMessage(`Místo „${place.name}“ bylo smazáno.`);
     await loadPlaces();
+    // Smazaná karta zmizela – fokus přesuneme na nadpis seznamu
+    placesHeading.focus();
   } catch (err) {
     statusEl.textContent = `Smazání se nezdařilo: ${err.message}`;
   }

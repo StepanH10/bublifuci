@@ -52,11 +52,14 @@ body {
 }
 
 // --- Hlavní obsah ---
+// Desktop: panel + mapa vyplní okno mezi horní lištou a patičkou,
+// roluje se jen panel, mapa zůstává přes celou výšku.
 .layout {
   @include desktop {
     display: grid;
     grid-template-columns: $panel-width 1fr;
-    min-height: calc(100vh - #{$nav-top-height});
+    grid-template-rows: minmax(0, 1fr);
+    height: calc(100vh - #{$nav-top-height} - #{$footer-height});
   }
 }
 
@@ -68,6 +71,7 @@ body {
   @include desktop {
     gap: $space-5;
     padding: 40px;
+    overflow-y: auto;
     background: $color-bg-surface;
   }
 }
@@ -158,6 +162,11 @@ body {
 
   &__title {
     @include type($type-h3, $font-heading);
+
+    // fokus sem přechází programově po smazání místa (tabindex="-1")
+    &:focus {
+      outline: none;
+    }
   }
 
   &__status {
@@ -258,8 +267,12 @@ body {
   color: $color-text-muted;
   text-align: center;
 
+  // pevná výška, aby se s ní dala spočítat výška .layout
   @include desktop {
-    padding: $space-4 $space-7;
+    display: flex;
+    align-items: center;
+    height: $footer-height;
+    padding: 0 $space-7;
     background: $color-bg-surface;
     border-top: 1px solid $color-border-default;
     text-align: left;

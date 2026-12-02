@@ -9,7 +9,7 @@
   // legend nad chipy (stejný styl jako popisek pole)
   legend {
     width: 100%;
-    margin-bottom: $space-1;
+    margin-bottom: $space-2; // místo pro focus kroužek chipů pod legendou
     padding: 0;
   }
 }
@@ -47,7 +47,10 @@
     color: $color-text-brand;
   }
 
-  &__input:focus-visible + &__label {
+  // Focus kroužek kolem celé pilulky. Přesah 4 px (2 px offset + 2 px čára)
+  // = polovina mezery $space-2, takže nezasahuje do vedlejšího chipu.
+  &:has(.chip__input:focus-visible) {
+    border-radius: $radius-pill;
     @include focus-ring;
   }
 }

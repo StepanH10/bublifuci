@@ -46,11 +46,11 @@
           </li>
           <li>
             <!-- Administrace / profil přijde v další fázi -->
-            <a class="nav__link" aria-disabled="true">
+            <span class="nav__link" aria-disabled="true">
               <img class="nav__icon" src="/src/assets/tab-inactive.svg" width="22" height="22" alt="" />
               <span class="nav__label--desktop">Admin</span>
               <span class="nav__label--mobile">Profil</span>
-            </a>
+            </span>
           </li>
         </ul>
       </nav>
@@ -128,7 +128,7 @@
 
         <!-- Seznam míst načtený z API -->
         <section id="mista" class="places" aria-labelledby="places-heading">
-          <h2 id="places-heading" class="places__title">Místa v kampusu</h2>
+          <h2 id="places-heading" class="places__title" tabindex="-1">Místa v kampusu</h2>
           <p id="places-status" class="places__status" role="status" aria-live="polite">Načítám…</p>
           <ul id="places-list" class="places__list"></ul>
         </section>
