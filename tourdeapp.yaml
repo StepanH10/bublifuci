@@ -1,0 +1,17 @@
+# $schema: https://tourde.cloud/api/v2/schema
+# Manifest pro Tour de Cloud: celá aplikace běží v jednom kontejneru
+# (Express servíruje REST API pod /api i sestavený frontend na /).
+# <team-slug> nahraď slugem týmu z Tour de Cloud.
+exposedPort: 3000
+containers:
+  - name: app
+    image: registry.tourde.cloud/<team-slug>/app
+    port: 3000
+    env:
+      NODE_ENV: production
+      PORT: "3000"
+      DB_PATH: ./data/app.db
+build:
+  - name: app
+    context: .
+    dockerfile: ./Dockerfile
