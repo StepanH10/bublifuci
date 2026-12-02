@@ -1,0 +1,89 @@
+// Navigace: mobil = pevná spodní lišta, desktop = odkazy v horní liště.
+@use '../variables' as *;
+
+.nav {
+  // Mobil: spodní lišta
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 10;
+  background: $color-bg-inverse;
+  padding: $space-3 $space-5 28px;
+
+  &__list {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: $space-1;
+    padding: 0 $space-1;
+    border-radius: $radius-sm;
+    color: $color-text-inverse-muted;
+    @include type($type-caption);
+    text-decoration: none;
+
+    &--active {
+      color: $color-text-accent;
+    }
+
+    &[aria-disabled='true'] {
+      cursor: default;
+    }
+
+    &:focus-visible {
+      outline-color: $color-accent;
+    }
+  }
+
+  &__label--desktop {
+    display: none;
+  }
+
+  // Desktop: horní navigace s pilulkami
+  @include desktop {
+    position: static;
+    padding: 0;
+    background: none;
+
+    &__list {
+      gap: $space-2;
+    }
+
+    &__link {
+      flex-direction: row;
+      // 6px místo 8px, aby se pilulka vešla do 32px lišty
+      padding: 6px $space-4;
+      border-radius: $radius-pill;
+      color: $color-text-inverse;
+      @include type($type-label);
+
+      &:hover:not([aria-disabled='true']) {
+        background: rgba($white, 0.12);
+      }
+
+      &--active,
+      &--active:hover:not([aria-disabled='true']) {
+        background: $color-bg-accent;
+        color: $color-text-on-accent;
+      }
+    }
+
+    &__icon {
+      display: none;
+    }
+
+    &__label--desktop {
+      display: inline;
+    }
+
+    &__label--mobile {
+      display: none;
+    }
+  }
+}

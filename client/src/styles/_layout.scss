@@ -1,0 +1,267 @@
+// Rozvržení stránky: mobile first, od $breakpoint-desktop panel + mapa vedle sebe.
+@use 'sass:list';
+@use 'sass:math';
+@use 'variables' as *;
+
+// --- Hlavička ---
+// Mobil: černý blok s logem (nadpis .intro na něj navazuje).
+// Desktop: horní lišta 32 px s logem vlevo a navigací vpravo.
+.site-header {
+  background: $color-bg-inverse;
+  padding: $space-6 20px 0;
+
+  @include desktop {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: $nav-top-height;
+    padding: 0 $space-7;
+  }
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  text-decoration: none;
+  border-radius: $radius-sm;
+
+  &__text {
+    font-family: $font-heading;
+    font-size: 20px;
+    line-height: 24px;
+    font-weight: 500;
+    color: $color-text-inverse;
+  }
+
+  &:focus-visible {
+    outline-color: $color-accent;
+  }
+}
+
+// Na mobilu nechá místo pro pevnou spodní navigaci
+body {
+  padding-bottom: $nav-bottom-height;
+
+  @include desktop {
+    padding-bottom: 0;
+  }
+}
+
+// --- Hlavní obsah ---
+.layout {
+  @include desktop {
+    display: grid;
+    grid-template-columns: $panel-width 1fr;
+    min-height: calc(100vh - #{$nav-top-height});
+  }
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  @include desktop {
+    gap: $space-5;
+    padding: 40px;
+    background: $color-bg-surface;
+  }
+}
+
+// Úvod: na mobilu pokračuje černá hlavička, na desktopu nadpis v bílém panelu.
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  padding: $space-3 20px $space-5;
+  background: $color-bg-inverse;
+
+  &__title {
+    color: $color-text-inverse;
+  }
+
+  // Na mobilu podtitulek ve Figmě není
+  &__text {
+    display: none;
+    color: $color-text-muted;
+  }
+
+  @include desktop {
+    padding: 0;
+    background: none;
+
+    &__title {
+      color: $color-text-primary;
+    }
+
+    &__text {
+      display: block;
+    }
+  }
+}
+
+// Karta s formulářem (na desktopu bez rámečku, přímo v panelu)
+.form-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0 20px;
+  padding: $space-4;
+  background: $color-bg-surface;
+  border-radius: $radius-lg;
+
+  &__title {
+    @include type($type-h3, $font-heading);
+  }
+
+  @include desktop {
+    gap: $space-4;
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+  }
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  @include desktop {
+    gap: $space-4;
+  }
+}
+
+.form-message {
+  @include type($type-body-small);
+  color: $color-text-brand;
+
+  &:empty {
+    display: none;
+  }
+
+  &--error {
+    color: $color-status-error;
+  }
+}
+
+// Seznam míst
+.places {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0 20px;
+
+  &__title {
+    @include type($type-h3, $font-heading);
+  }
+
+  &__status {
+    @include type($type-body-small);
+    color: $color-text-muted;
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  @include desktop {
+    gap: $space-3;
+    margin: 0;
+
+    &__list {
+      gap: $space-3;
+    }
+  }
+}
+
+// --- Mapa (zástupný blok) ---
+// Budovy jsou rozmístěné v procentech podle plochy 960 × 868 px z Figmy.
+.map {
+  position: relative;
+  height: 300px;
+  margin: 20px 20px 0;
+  overflow: hidden;
+  background: $color-bg-brand-dark;
+  border-radius: $radius-lg;
+
+  &__canvas {
+    position: absolute;
+    inset: 0;
+  }
+
+  &__building {
+    position: absolute;
+    padding: 6px $space-2;
+    border-radius: $radius-md;
+    background: $color-bg-brand;
+    color: $color-text-inverse;
+    @include type($type-label);
+    font-size: 12px;
+    line-height: 16px;
+
+    @include desktop {
+      padding: 10px $space-3;
+      font-size: 14px;
+      line-height: 20px;
+    }
+
+    // [left, top, šířka, výška] v px z Figmy (plocha 960 × 868)
+    $buildings: (
+      a: (115, 125, 173, 167),
+      b: (403, 84, 134, 134),
+      kolej: (653, 167, 192, 150),
+      lab: (192, 460, 154, 184),
+      aula: (528, 460, 211, 167),
+      c: (787, 518, 115, 134),
+    );
+
+    @each $name, $box in $buildings {
+      &--#{$name} {
+        left: math.percentage(math.div(list.nth($box, 1), 960));
+        top: math.percentage(math.div(list.nth($box, 2), 868));
+        width: math.percentage(math.div(list.nth($box, 3), 960));
+        height: math.percentage(math.div(list.nth($box, 4), 868));
+      }
+    }
+  }
+
+  &__note {
+    position: absolute;
+    left: $space-4;
+    bottom: $space-4;
+    @include type($type-caption);
+    color: $color-text-inverse-muted;
+  }
+
+  @include desktop {
+    height: auto;
+    margin: 0;
+    border-radius: 0;
+  }
+}
+
+// --- Patička ---
+.site-footer {
+  padding: $space-5 20px;
+  @include type($type-caption);
+  color: $color-text-muted;
+  text-align: center;
+
+  @include desktop {
+    padding: $space-4 $space-7;
+    background: $color-bg-surface;
+    border-top: 1px solid $color-border-default;
+    text-align: left;
+  }
+}

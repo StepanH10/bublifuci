@@ -1,4 +1,4 @@
-// Vstupní bod frontendu: výpis míst a formulář pro přidání nového.
+// Vstupní bod frontendu: výpis míst jako karet a formulář pro přidání nového.
 import './styles/main.scss';
 import { api } from './api.js';
 
@@ -14,35 +14,43 @@ const statusEl = document.querySelector('#places-status');
 const form = document.querySelector('#place-form');
 const messageEl = document.querySelector('#form-message');
 
-// Vytvoří <li> pro jedno místo (textContent = bezpečné proti XSS).
+// Pomocník pro vytvoření elementu s třídou a textem (textContent = bezpečné proti XSS).
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text != null) node.textContent = text;
+  return node;
+}
+
+// Karta místa podle komponenty „Place card“ z Figmy.
 function renderPlace(place) {
-  const li = document.createElement('li');
-  li.className = 'place';
+  const typeLabel = TYPE_LABELS[place.type] ?? place.type;
 
-  const title = document.createElement('h3');
-  title.textContent = place.name;
+  const card = el('article', 'place-card');
+  card.setAttribute('aria-label', place.name);
 
-  const badge = document.createElement('span');
-  badge.className = `badge badge--${place.type}`;
-  badge.textContent = TYPE_LABELS[place.type] ?? place.type;
-  title.append(' ', badge);
+  // Ikona: první písmeno názvu jako „kód budovy“
+  const icon = el('div', 'place-card__icon', place.name.trim().charAt(0).toUpperCase());
+  icon.setAttribute('aria-hidden', 'true');
 
-  li.append(title);
+  const text = el('div', 'place-card__text');
+  text.append(
+    el('h3', 'place-card__name', place.name),
+    el('p', 'place-card__meta', place.description || typeLabel),
+  );
 
-  if (place.description) {
-    const desc = document.createElement('p');
-    desc.textContent = place.description;
-    li.append(desc);
-  }
-
-  const del = document.createElement('button');
+  const del = el('button', 'button button--ghost button--sm', 'Smazat');
   del.type = 'button';
-  del.className = 'place__delete';
-  del.textContent = 'Smazat';
   del.setAttribute('aria-label', `Smazat ${place.name}`);
   del.addEventListener('click', () => removePlace(place));
-  li.append(del);
 
+  const aside = el('div', 'place-card__aside');
+  aside.append(el('span', 'place-card__tag', typeLabel), del);
+
+  card.append(icon, text, aside);
+
+  const li = el('li');
+  li.append(card);
   return li;
 }
 
@@ -67,21 +75,51 @@ async function removePlace(place) {
   }
 }
 
+// --- Stavy formuláře ---
+function setFieldError(field, hasError) {
+  const wrapper = form.querySelector(`[data-field="${field}"]`);
+  if (!wrapper) return;
+  wrapper.classList.toggle('input--error', hasError);
+  wrapper.querySelector('.input__control').setAttribute('aria-invalid', String(hasError));
+}
+
+function showMessage(text, isError = false) {
+  messageEl.textContent = text;
+  messageEl.className = `form-message${isError ? ' form-message--error' : ''}`;
+}
+
+// Při psaní chybu u pole zrušíme
+form.addEventListener('input', (event) => {
+  const field = event.target.closest('[data-field]')?.dataset.field;
+  if (field) setFieldError(field, false);
+});
+
 // Odeslání formuláře -> POST /api/places -> obnovení seznamu.
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
   const data = Object.fromEntries(new FormData(form));
 
-  messageEl.className = 'message';
+  setFieldError('name', false);
+  setFieldError('description', false);
+
+  // Rychlá kontrola na klientu, zbytek validuje server
+  if (!data.name.trim()) {
+    setFieldError('name', true);
+    showMessage('Vyplň název místa.', true);
+    form.elements.name.focus();
+    return;
+  }
+
   try {
     const created = await api.createPlace(data);
     form.reset();
-    messageEl.textContent = `Místo „${created.name}“ bylo přidáno.`;
-    messageEl.classList.add('message--success');
+    showMessage(`Místo „${created.name}“ bylo přidáno.`);
     await loadPlaces();
   } catch (err) {
-    messageEl.textContent = err.message;
-    messageEl.classList.add('message--error');
+    // Chyba ze serveru zmiňuje název pole, např. Pole "name" je povinné
+    const field = ['name', 'description'].find((f) => err.message.includes(`"${f}"`));
+    if (field) setFieldError(field, true);
+    showMessage(err.message, true);
   }
 });
 

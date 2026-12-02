@@ -1,0 +1,73 @@
+// Tlačítko – 4 varianty z Figmy: primary, secondary, dark, ghost.
+@use '../variables' as *;
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-2;
+  padding: $space-3 $space-5;
+  border: 0;
+  border-radius: $radius-pill;
+  background: transparent;
+  color: $color-text-primary;
+  @include type($type-label);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  // Hlavní akce (zelená)
+  &--primary {
+    background: $color-bg-accent;
+    color: $color-text-on-accent;
+
+    &:hover:not(:disabled) {
+      background: $green-600;
+    }
+  }
+
+  // Obrysové tlačítko
+  &--secondary {
+    background: $color-bg-surface;
+    border: 1.5px solid $color-border-strong;
+    // stejná výška jako ostatní varianty i s rámečkem
+    padding: calc(#{$space-3} - 1.5px) calc(#{$space-5} - 1.5px);
+
+    &:hover:not(:disabled) {
+      background: $color-bg-page;
+    }
+  }
+
+  // Kontrastní tlačítko na světlém pozadí
+  &--dark {
+    background: $color-bg-inverse;
+    color: $color-text-inverse;
+
+    &:hover:not(:disabled) {
+      background: $color-dark;
+    }
+  }
+
+  // Textová akce
+  &--ghost {
+    &:hover:not(:disabled) {
+      background: $color-bg-page;
+    }
+  }
+
+  // Modifikátory velikosti / šířky
+  &--block {
+    width: 100%;
+  }
+
+  &--sm {
+    padding: $space-1 $space-3;
+    @include type($type-caption);
+  }
+}

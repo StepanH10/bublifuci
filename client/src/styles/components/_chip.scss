@@ -1,0 +1,53 @@
+// Chip (filtr) – použitý jako přepínač typu místa (radio).
+@use '../variables' as *;
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+
+  // legend nad chipy (stejný styl jako popisek pole)
+  legend {
+    width: 100%;
+    margin-bottom: $space-1;
+    padding: 0;
+  }
+}
+
+.chip {
+  position: relative;
+  cursor: pointer;
+
+  // Radio je skryté vizuálně, ale ovladatelné klávesnicí
+  &__input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+  }
+
+  &__label {
+    display: block;
+    padding: 6px $space-3;
+    border: 1px solid $color-border-default;
+    border-radius: $radius-pill;
+    background: $color-bg-surface;
+    color: $color-text-muted;
+    @include type($type-caption);
+  }
+
+  &:hover &__label {
+    border-color: $color-text-muted;
+  }
+
+  // Vybraný chip
+  &__input:checked + &__label {
+    border-color: $color-border-focus;
+    background: $color-bg-accent-subtle;
+    color: $color-text-brand;
+  }
+
+  &__input:focus-visible + &__label {
+    @include focus-ring;
+  }
+}

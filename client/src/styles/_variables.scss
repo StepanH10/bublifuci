@@ -1,24 +1,107 @@
-// Design tokeny – barvy, typografie, rozestupy.
-$color-bg: #f5f6f8;
-$color-surface: #ffffff;
-$color-text: #1d1f24;
-$color-muted: #5f6672;
-$color-border: #dde1e7;
-$color-primary: #2f5bea;
-$color-primary-dark: #2148c4;
-$color-success: #1a7f45;
-$color-error: #c0362c;
+// Design tokeny podle Figmy (stránka Foundations). Názvy odpovídají Figma proměnným.
+@use 'sass:list';
 
-// Barvy štítků podle typu místa
-$type-colors: (
-  building: #2f5bea,
-  dorm: #8a4fd3,
-  lab: #0f8a8a,
-  event: #d9731a,
-);
+// --- Primitivní barvy (paleta) ---
+$green-500: #08cb00;
+$green-600: #06a300; // odhad
+$green-100: #e3f8e2; // odhad
+$olive-900: #253900;
+$olive-700: #3a5500; // odhad
+$black: #000000;
+$white: #ffffff;
+$grey-100: #eeeeee;
+$grey-300: #d2d2d2; // odhad
+$grey-600: #6b6b6b; // odhad
+$red-500: #d92d20; // odhad
+$amber-500: #f5a300; // odhad
 
-$font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-$radius: 8px;
-$space: 1rem;
-$max-width: 960px;
-$breakpoint-md: 720px;
+// Zkratky hlavních barev palety
+$color-accent: $green-500;
+$color-dark: $olive-900;
+$color-black: $black;
+$color-grey: $grey-100;
+
+// --- Sémantické barvy ---
+$color-bg-page: $grey-100;
+$color-bg-surface: $white;
+$color-bg-inverse: $black;
+$color-bg-accent: $green-500;
+$color-bg-accent-subtle: $green-100;
+$color-bg-brand-dark: $olive-900;
+$color-bg-brand: $olive-700;
+
+$color-text-primary: $black;
+$color-text-muted: $grey-600;
+$color-text-inverse: $white;
+$color-text-inverse-muted: $grey-300; // šedá na černé (kontrast 13:1)
+$color-text-accent: $green-500;
+$color-text-on-accent: $black;
+$color-text-brand: $olive-900;
+
+$color-border-default: $grey-300;
+$color-border-strong: $black;
+$color-border-focus: $green-500;
+
+$color-status-error: $red-500;
+$color-status-warning: $amber-500;
+$color-status-success: $green-600;
+
+// --- Typografie ---
+$font-heading: 'Space Grotesk', system-ui, sans-serif;
+$font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+// Textové styly z Figmy: (velikost, řádkování, řez, prostrkání)
+$type-display: (48px, 56px, 700, -1px);
+$type-h1: (32px, 40px, 700, -0.5px);
+$type-h2: (24px, 32px, 700, -0.25px);
+$type-h3: (18px, 24px, 500, 0);
+$type-body: (16px, 24px, 400, 0);
+$type-body-strong: (16px, 24px, 600, 0);
+$type-body-small: (14px, 20px, 400, 0);
+$type-label: (14px, 20px, 600, 0);
+$type-caption: (12px, 16px, 500, 0.2px);
+
+// --- Mezery ---
+$space-1: 4px;
+$space-2: 8px;
+$space-3: 12px;
+$space-4: 16px;
+$space-5: 24px;
+$space-6: 32px;
+$space-7: 48px;
+$space-8: 64px;
+
+// --- Zaoblení ---
+$radius-sm: 6px;
+$radius-md: 12px;
+$radius-lg: 20px;
+$radius-pill: 999px;
+
+// --- Rozměry a breakpointy ---
+// Figma má obrazovky 390 px (mobil) a 1440 px (desktop); panel má 480 px.
+$breakpoint-desktop: 1024px;
+$panel-width: 480px;
+$nav-top-height: 32px;
+$nav-bottom-height: 82px;
+
+// --- Mixiny ---
+// Aplikuje textový styl z mapy výše.
+@mixin type($style, $family: $font-body) {
+  font-family: $family;
+  font-size: list.nth($style, 1);
+  line-height: list.nth($style, 2);
+  font-weight: list.nth($style, 3);
+  letter-spacing: list.nth($style, 4);
+}
+
+@mixin desktop {
+  @media (min-width: $breakpoint-desktop) {
+    @content;
+  }
+}
+
+// Viditelný focus pro klávesnici.
+@mixin focus-ring($color: $color-dark) {
+  outline: 2px solid $color;
+  outline-offset: 2px;
+}

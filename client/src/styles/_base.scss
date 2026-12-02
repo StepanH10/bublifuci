@@ -1,0 +1,112 @@
+// Reset, typografie a pomocné třídy.
+@use 'variables' as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  @include type($type-body);
+  color: $color-text-primary;
+  background: $color-bg-page;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+fieldset {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+fieldset {
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+img {
+  display: block;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+// Výchozí viditelný focus pro všechny interaktivní prvky
+:focus-visible {
+  @include focus-ring;
+}
+
+// Nadpisy: Space Grotesk
+h1 {
+  @include type($type-h1, $font-heading);
+}
+
+h2 {
+  @include type($type-h2, $font-heading);
+}
+
+h3 {
+  @include type($type-h3, $font-heading);
+}
+
+// Skryje obsah vizuálně, ale ponechá ho čtečkám obrazovky.
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+// Odkaz „přeskočit na obsah“ – viditelný jen při focusu.
+.skip-link {
+  position: absolute;
+  top: $space-2;
+  left: $space-2;
+  z-index: 100;
+  padding: $space-2 $space-4;
+  border-radius: $radius-pill;
+  background: $color-bg-accent;
+  color: $color-text-on-accent;
+  @include type($type-label);
+  text-decoration: none;
+  transform: translateY(-200%);
+
+  &:focus {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

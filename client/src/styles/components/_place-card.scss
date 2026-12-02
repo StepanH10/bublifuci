@@ -1,0 +1,66 @@
+// Karta místa: ikona s kódem, název + popis, štítek a akce.
+@use '../variables' as *;
+
+.place-card {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  padding: $space-4;
+  background: $color-bg-surface;
+  border: 1px solid $color-border-default;
+  border-radius: $radius-lg;
+
+  // Tmavý čtverec s kódem budovy
+  &__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: $radius-md;
+    background: $color-bg-brand-dark;
+    color: $color-text-accent;
+    @include type($type-h3, $font-heading);
+  }
+
+  &__text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  &__name {
+    @include type($type-body-strong);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__meta {
+    @include type($type-body-small);
+    color: $color-text-muted;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__aside {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: $space-1;
+    flex-shrink: 0;
+  }
+
+  // Zelený štítek (typ místa)
+  &__tag {
+    padding: $space-1 $space-2;
+    border-radius: $radius-pill;
+    background: $color-bg-accent-subtle;
+    color: $color-text-brand;
+    @include type($type-caption);
+  }
+}

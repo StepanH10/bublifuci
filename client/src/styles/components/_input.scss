@@ -1,0 +1,77 @@
+// Formulářové pole s popiskem – stavy default, focus (zelený rámeček) a error.
+@use '../variables' as *;
+
+.input {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+
+  &__label {
+    @include type($type-label);
+    color: $color-text-primary;
+  }
+
+  // Rámeček pole s markerem vlevo
+  &__field {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+    padding: $space-3 $space-4;
+    background: $color-bg-surface;
+    border: 1px solid $color-border-default;
+    border-radius: $radius-md;
+
+    // Focus: 2px zelený rámeček (padding se zmenší, aby se pole neposunulo)
+    &:focus-within {
+      border: 2px solid $color-border-focus;
+      padding: calc(#{$space-3} - 1px) calc(#{$space-4} - 1px);
+    }
+
+    &--multiline {
+      align-items: flex-start;
+
+      .input__marker {
+        margin-top: 7px;
+      }
+    }
+  }
+
+  &__marker {
+    flex-shrink: 0;
+
+    &--error {
+      display: none;
+    }
+  }
+
+  // Samotný <input> / <textarea> bez vlastního rámečku
+  &__control {
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    @include type($type-body);
+    color: $color-text-primary;
+    resize: vertical;
+
+    // focus zobrazuje rámeček .input__field
+    &:focus-visible {
+      outline: none;
+    }
+  }
+
+  // Chybový stav: červený rámeček a marker
+  &--error &__field {
+    border: 2px solid $color-status-error;
+    padding: calc(#{$space-3} - 1px) calc(#{$space-4} - 1px);
+  }
+
+  &--error &__marker {
+    display: none;
+  }
+
+  &--error &__marker--error {
+    display: block;
+  }
+}
