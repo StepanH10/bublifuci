@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Navigační systém pro kampus Think different Academy" />
+    <title>bublifuci – kampus Think different Academy</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <h1>bublifuci</h1>
+      <p>Navigace po kampusu Think different Academy</p>
+    </header>
+
+    <main class="container">
+      <!-- Seznam míst načtený z API -->
+      <section class="card" aria-labelledby="places-heading">
+        <h2 id="places-heading">Místa v kampusu</h2>
+        <p id="places-status" class="status" role="status" aria-live="polite">Načítám…</p>
+        <ul id="places-list" class="places"></ul>
+      </section>
+
+      <!-- Formulář pro přidání nového místa -->
+      <section class="card" aria-labelledby="form-heading">
+        <h2 id="form-heading">Přidat místo</h2>
+        <form id="place-form" novalidate>
+          <label for="place-name">Název</label>
+          <input id="place-name" name="name" type="text" maxlength="100" required />
+
+          <label for="place-type">Typ</label>
+          <select id="place-type" name="type" required>
+            <option value="building">Budova</option>
+            <option value="dorm">Kolej</option>
+            <option value="lab">Laboratoř</option>
+            <option value="event">Akce</option>
+          </select>
+
+          <label for="place-description">Popis</label>
+          <textarea id="place-description" name="description" rows="3" maxlength="1000"></textarea>
+
+          <button type="submit">Přidat</button>
+          <p id="form-message" class="message" role="alert"></p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Tour de App · MIT licence</p>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

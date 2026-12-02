@@ -1,0 +1,16 @@
+services:
+  app:
+    build: .
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DB_PATH: ./data/app.db
+    volumes:
+      # SQLite databáze přežije restart i rebuild kontejneru
+      - app-data:/app/server/data
+    restart: unless-stopped
+
+volumes:
+  app-data:

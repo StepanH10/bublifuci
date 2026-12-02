@@ -1,0 +1,24 @@
+// Design tokeny – barvy, typografie, rozestupy.
+$color-bg: #f5f6f8;
+$color-surface: #ffffff;
+$color-text: #1d1f24;
+$color-muted: #5f6672;
+$color-border: #dde1e7;
+$color-primary: #2f5bea;
+$color-primary-dark: #2148c4;
+$color-success: #1a7f45;
+$color-error: #c0362c;
+
+// Barvy štítků podle typu místa
+$type-colors: (
+  building: #2f5bea,
+  dorm: #8a4fd3,
+  lab: #0f8a8a,
+  event: #d9731a,
+);
+
+$font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+$radius: 8px;
+$space: 1rem;
+$max-width: 960px;
+$breakpoint-md: 720px;
