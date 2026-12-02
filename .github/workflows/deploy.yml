@@ -19,4 +19,4 @@ jobs:
       - name: Upload to Tour de Cloud
         uses: studentscangrow/upload-app@v27
         with:
-          tdc_token: ${{ secrets.TDC_TOKEN }}
+          tdc_token: ${{ secrets.BUBLIFUK }}

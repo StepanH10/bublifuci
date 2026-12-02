@@ -93,8 +93,8 @@ Aplikace poběží na `http://localhost:3000`. Databáze se ukládá do Docker v
 
 Každý push do `main` spustí GitHub Action `.github/workflows/deploy.yml`, která podle `tourdeapp.yaml` sestaví Docker image z kořenového `Dockerfile` a nahraje ho do Tour de Cloud. Potřebuje:
 
-- repository secret `TDC_TOKEN` s tokenem z Tour de Cloud (Settings → Secrets and variables → Actions),
-- slug týmu v `tourdeapp.yaml` (řádek `image:`).
+- repository secret `BUBLIFUK` s tokenem z Tour de Cloud (Settings → Secrets and variables → Actions),
+- slug týmu `bublifuci123` v `tourdeapp.yaml` (řádek `image:`).
 
 Nasazení jde spustit i ručně v záložce Actions (Run workflow). Nahranou verzi pak aktivuješ v Tour de Cloud.
 
