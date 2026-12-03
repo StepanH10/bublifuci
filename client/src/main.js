@@ -127,4 +127,16 @@ form.addEventListener('submit', async (event) => {
   }
 });
 
+// Zavolá GET /api/v1/health a zobrazí odpověď jako „Status: OK“.
+async function loadHealth() {
+  const healthEl = document.querySelector('#health-status');
+  try {
+    const data = await api.health(); // { status: 'ok' }
+    healthEl.textContent = `Status: ${data.status.toUpperCase()}`;
+  } catch {
+    healthEl.textContent = 'Status: nedostupný';
+  }
+}
+
 loadPlaces();
+loadHealth();

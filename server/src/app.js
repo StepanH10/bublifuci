@@ -12,7 +12,8 @@ app.disable('x-powered-by');
 app.use(express.json({ limit: '100kb' }));
 
 // --- REST API ---
-app.use('/api/health', healthRouter);
+app.use('/api/v1/health', healthRouter); // Tour de Cloud: úloha Health check
+app.use('/api/health', healthRouter); // původní adresa, necháváme kvůli kompatibilitě
 app.use('/api/places', placesRouter);
 
 // Neznámý endpoint pod /api

@@ -111,7 +111,7 @@ Všechny endpointy jsou pod `/api` a vrací JSON.
 
 | Metoda | Endpoint | Popis |
 | --- | --- | --- |
-| GET | `/api/health` | stav serveru |
+| GET | `/api/v1/health` | stav serveru, vrací `{ "status": "ok" }` |
 | GET | `/api/places` | seznam míst |
 | GET | `/api/places/:id` | detail místa |
 | POST | `/api/places` | vytvoření místa |

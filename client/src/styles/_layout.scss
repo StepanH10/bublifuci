@@ -275,6 +275,12 @@ body {
     padding: 0 $space-7;
     background: $color-bg-surface;
     border-top: 1px solid $color-border-default;
+    justify-content: space-between;
     text-align: left;
   }
+}
+
+// Řádek „Status: OK“ z health checku
+.site-footer__status {
+  color: $color-text-muted;
 }

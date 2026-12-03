@@ -19,7 +19,7 @@ async function request(path, { method = 'GET', body } = {}) {
 }
 
 export const api = {
-  health: () => request('/health'),
+  health: () => request('/v1/health'),
   listPlaces: () => request('/places'),
   getPlace: (id) => request(`/places/${id}`),
   createPlace: (place) => request('/places', { method: 'POST', body: place }),
